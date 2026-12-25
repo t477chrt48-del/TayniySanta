@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поздравления — откройте своё поздравление по коду</title>
+  <meta name="description" content="Введите идентификационный код из приглашения — откроется персональное поздравление с фотографией и тёплыми словами.">
+  <meta name="theme-color" content="#0C0A14">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <main class="stage">
+    <section id="screen-code" class="screen screen-code" aria-labelledby="cover-title">
+      <div class="intro">
+        <div class="intro-top">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="-12 -12 24 24" width="19" height="19" focusable="false"><path fill="currentColor" d="M0 -11 C1.2 -2.4 2.4 -1.2 11 0 C2.4 1.2 1.2 2.4 0 11 C-1.2 2.4 -2.4 1.2 -11 0 C-2.4 -1.2 -1.2 -2.4 0 -11 Z"/></svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Поздравления</span>
+              <span class="brand-sub">персональные открытки</span>
+            </span>
+          </div>
+          <button type="button" id="open-editor" class="btn-edit">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+            <span>Добавить поздравление</span>
+          </button>
+        </div>
+
+        <p class="eyebrow">Новый год · открытка по коду</p>
+
+        <h1 id="cover-title" class="cover-title">Ваше <span>поздравление</span> уже ждёт</h1>
+        <p class="lead">Введите идентификационный код из приглашения — и откроется страница, подготовленная лично для вас: с фотографией и тёплыми словами.</p>
+
+        <form id="code-form" class="code-form" novalidate autocomplete="off">
+          <label for="code-input" class="field-label">Идентификационный код</label>
+          <div class="field-row">
+            <div class="field" id="code-field">
+              <span class="field-prefix" aria-hidden="true">#</span>
+              <input id="code-input" name="code" type="text" inputmode="text" maxlength="30" placeholder="Введите код из приглашения" required aria-describedby="code-error code-hint">
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <span>Открыть поздравление</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p id="code-error" class="form-error" role="alert" hidden></p>
+          <p id="code-hint" class="form-hint">Код указан в вашем приглашении или на открытке. Регистр и пробелы не важны.</p>
+        </form>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="visual-panel">
+          <span class="panel-star panel-star-a">
+            <svg viewBox="-12 -12 24 24" width="170" height="170" focusable="false"><path fill="currentColor" d="M0 -11 C1.2 -2.4 2.4 -1.2 11 0 C2.4 1.2 1.2 2.4 0 11 C-1.2 2.4 -2.4 1.2 -11 0 C-2.4 -1.2 -1.2 -2.4 0 -11 Z"/></svg>
+          </span>
+          <span class="panel-star panel-star-b">
+            <svg viewBox="-12 -12 24 24" width="72" height="72" focusable="false"><path fill="currentColor" d="M0 -11 C1.2 -2.4 2.4 -1.2 11 0 C2.4 1.2 1.2 2.4 0 11 C-1.2 2.4 -2.4 1.2 -11 0 C-2.4 -1.2 -1.2 -2.4 0 -11 Z"/></svg>
+          </span>
+          <span class="panel-star panel-star-c">
+            <svg viewBox="-12 -12 24 24" width="280" height="280" focusable="false"><path fill="currentColor" d="M0 -11 C1.2 -2.4 2.4 -1.2 11 0 C2.4 1.2 1.2 2.4 0 11 C-1.2 2.4 -2.4 1.2 -11 0 C-2.4 -1.2 -1.2 -2.4 0 -11 Z"/></svg>
+          </span>
+        </div>
+
+        <div class="cover-card cover-card-back"></div>
+
+        <div class="cover-card cover-card-front">
+          <div class="cover-card-media">
+            <span class="cover-lock">
+              <svg viewBox="0 0 24 24" width="34" height="34" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></g></svg>
+            </span>
+            <span class="cover-hint">здесь появится ваша фотография</span>
+          </div>
+          <div class="cover-card-foot">
+            <b>Ваша открытка</b>
+            <span>по коду</span>
+          </div>
+        </div>
+
+        <div class="float-chip float-chip-a"><i></i>фото и тёплые слова</div>
+        <div class="sticker" aria-hidden="true">
+          <svg viewBox="-12 -12 24 24" width="22" height="22" focusable="false"><path fill="currentColor" d="M0 -11 C1.2 -2.4 2.4 -1.2 11 0 C2.4 1.2 1.2 2.4 0 11 C-1.2 2.4 -2.4 1.2 -11 0 C-2.4 -1.2 -1.2 -2.4 0 -11 Z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-card" class="screen screen-card" aria-labelledby="card-title" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="-12 -12 24 24" width="19" height="19" focusable="false"><path fill="currentColor" d="M0 -11 C1.2 -2.4 2.4 -1.2 11 0 C2.4 1.2 1.2 2.4 0 11 C-1.2 2.4 -2.4 1.2 -11 0 C-2.4 -1.2 -1.2 -2.4 0 -11 Z"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Поздравления</span>
+            <span class="brand-sub">персональные открытки</span>
+          </span>
+        </div>
+        <button type="button" id="reset-btn" class="btn btn-ghost" aria-label="Назад">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"/></svg>
+          <span>Назад</span>
+        </button>
+      </header>
+
+      <div class="card-layout">
+        <figure class="portrait">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <div class="gallery" id="card-gallery" tabindex="0" role="group" aria-roledescription="карусель карточек" aria-label="Фотографии">
+              <div class="gallery-track" id="card-track"></div>
+              <button type="button" class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Предыдущее фото">‹</button>
+              <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Следующее фото">›</button>
+            </div>
+            <div class="gallery-dots" id="gallery-dots" aria-label="Выбрать фото"></div>
+          </div>
+          <figcaption id="card-caption"></figcaption>
+        </figure>
+
+        <article class="greeting">
+          <p class="eyebrow">Персональное поздравление</p>
+          <h1 id="card-title" tabindex="-1"></h1>
+          <div id="card-text" class="greeting-text"></div>
+          <p id="card-sign" class="signature"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="photo-editor" class="editor photo-editor" hidden>
+    <div class="editor-scrim" data-close-photo-editor></div>
+    <div class="photo-panel" role="dialog" aria-modal="true" aria-labelledby="photo-title">
+      <header class="photo-head">
+        <div>
+          <h2 id="photo-title">Редактор фото</h2>
+          <p class="editor-sub">Перетаскивайте фото, чтобы выбрать кадр. Портрет 4:5 — как на странице поздравления.</p>
+        </div>
+        <button type="button" id="photo-close" class="editor-close" aria-label="Закрыть редактор фото">×</button>
+      </header>
+      <div class="photo-body">
+        <div class="photo-stage">
+          <canvas id="photo-canvas" width="480" height="600" aria-label="Предпросмотр фотографии"></canvas>
+        </div>
+        <div class="photo-controls">
+          <label class="photo-control" for="photo-zoom">
+            <span class="field-cap">Масштаб</span>
+            <input id="photo-zoom" type="range" min="1" max="3" step="0.01" value="1">
+          </label>
+          <div class="photo-buttons">
+            <button type="button" id="photo-rotate" class="btn-mini">Повернуть 90°</button>
+            <button type="button" id="photo-reset" class="btn-mini">Сбросить</button>
+          </div>
+          <p class="field-hint">Тяните фото мышью или пальцем. Кадр обрежется под 4:5 и сохранится в 720×900 px.</p>
+          <p id="photo-error" class="editor-error" role="alert" hidden></p>
+          <div class="photo-actions-row">
+            <button type="button" id="photo-cancel" class="btn-mini">Отмена</button>
+            <button type="button" id="photo-apply" class="btn btn-primary photo-apply-btn">Применить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gate" class="editor gate" hidden>
+    <div class="editor-scrim" data-close-gate></div>
+    <div class="gate-panel" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <button type="button" id="close-gate" class="editor-close gate-close" aria-label="Закрыть">×</button>
+      <span class="gate-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></g></svg>
+      </span>
+      <h2 id="gate-title">Вход в редактор</h2>
+      <p class="gate-sub">Введите пароль, чтобы добавлять, менять и удалять поздравления.</p>
+      <form id="gate-form" class="gate-form" novalidate>
+        <label for="gate-password" class="field-cap">Пароль</label>
+        <div class="gate-field">
+          <input id="gate-password" type="password" placeholder="Введите пароль" autocomplete="current-password" required aria-describedby="gate-error">
+        </div>
+        <p id="gate-error" class="editor-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary gate-submit">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="editor" class="editor" hidden>
+    <div class="editor-scrim" data-close-editor></div>
+    <div class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <header class="editor-head">
+        <div>
+          <h2 id="editor-title">Редактор поздравлений</h2>
+          <p class="editor-sub">Добавляйте фото, коды и тексты — они сразу появятся на сайте.</p>
+        </div>
+        <button type="button" id="close-editor" class="editor-close" aria-label="Закрыть редактор">×</button>
+      </header>
+
+      <div class="editor-body">
+        <aside class="editor-side">
+          <div class="side-head">
+            <span class="side-title">Записи</span>
+            <button type="button" id="new-record" class="btn-mini">+ Новая</button>
+          </div>
+          <div id="record-list" class="record-list" role="list"></div>
+          <div class="side-tools">
+            <button type="button" id="export-json" class="btn-mini">Скачать JSON</button>
+            <label class="btn-mini file-label">Загрузить JSON<input type="file" id="import-json" accept="application/json,.json" hidden></label>
+            <button type="button" id="lock-editor" class="btn-mini">Выйти</button>
+          </div>
+          <p class="side-note" id="storage-note">Данные хранятся в этом браузере. Для переноса на другое устройство скачайте JSON и загрузите его там.</p>
+        </aside>
+
+        <form id="record-form" class="record-form" novalidate>
+          <div class="photo-field">
+            <span class="field-cap">Фотографии <em id="pf-photo-count"></em></span>
+            <div class="photo-strip">
+              <div id="pf-photo-tiles" class="photo-tiles"></div>
+              <label class="photo-add" for="pf-file">
+                <span>+<br>Добавить фото</span>
+                <input type="file" id="pf-file" accept="image/*" hidden>
+              </label>
+            </div>
+            <div class="photo-tools">
+              <button type="button" id="pf-photo-edit" class="btn-mini" hidden>Редактировать</button>
+              <button type="button" id="pf-photo-remove" class="btn-mini btn-danger" hidden>Удалить фото</button>
+            </div>
+            <p class="field-hint">JPG, PNG или WebP. Можно добавить несколько фото — на странице поздравления они листаются по кругу. Новое фото открывается в редакторе кадра 4:5.</p>
+          </div>
+
+          <div class="fields">
+            <label class="fld"><span class="field-cap">Идентификационный код <em>(до 30 символов)</em></span><input id="pf-code" type="text" maxlength="30" placeholder="Например, A7K2" autocomplete="off"></label>
+            <label class="fld"><span class="field-cap">Имя</span><input id="pf-name" type="text" maxlength="40" placeholder="Например, Анна" autocomplete="off"></label>
+            <label class="fld fld-wide"><span class="field-cap">Заголовок <em>(необязательно)</em></span><input id="pf-title" type="text" maxlength="80" placeholder="С Новым годом, Анна!" autocomplete="off"></label>
+          </div>
+
+          <label class="fld"><span class="field-cap">Текст поздравления</span><textarea id="pf-text" rows="5" placeholder="Пусть новый год принесёт…"></textarea></label>
+          <p class="field-hint">Абзацы разделяйте пустой строкой.</p>
+          <label class="fld"><span class="field-cap">Подпись <em>(необязательно, до 200 символов)</em></span><input id="pf-sign" type="text" maxlength="200" placeholder="С теплом и самыми добрыми пожеланиями" autocomplete="off"></label>
+
+          <p id="editor-warning" class="editor-warning" role="status" hidden></p>
+          <p id="editor-error" class="editor-error" role="alert" hidden></p>
+          <p id="editor-status" class="editor-status" role="status" hidden></p>
+
+          <div class="form-actions">
+            <button type="button" id="delete-record" class="btn-mini btn-danger" hidden>Удалить запись</button>
+            <span class="form-spacer"></span>
+            <button type="submit" class="btn btn-primary btn-save">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <div class="hidden-defaults" hidden aria-hidden="true">
+    <img id="default-photo-anna" src="assets/photo-anna.jpg" alt="">
+    <img id="default-photo-dmitry" src="assets/photo-dmitry.jpg" alt="">
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
